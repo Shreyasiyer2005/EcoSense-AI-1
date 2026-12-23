@@ -250,7 +250,7 @@ export default function EnvironmentalImpactTab({
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6">
       {/* Environmental Stress Score */}
       {stressAssessment && (
         <div className="bg-[#1a2332] border border-gray-700 rounded-xl p-6">
@@ -263,7 +263,7 @@ export default function EnvironmentalImpactTab({
               </div>
             </div>
             <div className="text-right">
-              <div className={`text-4xl font-extrabold ${stressAssessment.color}`}>
+              <div className={`text-3xl md:text-4xl font-extrabold ${stressAssessment.color}`}>
                 {stressAssessment.level}
               </div>
               <div className="text-xs text-gray-400">Stress Score: {stressAssessment.score}/100</div>

@@ -141,9 +141,9 @@ export default function VegetationAnalysisTab({
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6">
       {/* NDVI Gauges & Change */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {renderRadialGauge(earlierMean, `Earlier (${earlierDate})`, 'text-blue-500')}
         {renderRadialGauge(laterMean, `Later (${laterDate})`, 'text-green-500')}
 
@@ -151,7 +151,7 @@ export default function VegetationAnalysisTab({
         <div className="bg-[#1a2332] border border-gray-700/80 rounded-xl p-4 flex flex-col justify-between">
           <div>
             <div className="text-xs text-gray-400 mb-1">Net NDVI Delta</div>
-            <div className={`text-3xl font-extrabold flex items-center gap-2 ${
+            <div className={`text-2xl md:text-3xl font-extrabold flex items-center gap-2 ${
               ndviChange > 0 ? 'text-green-400' : ndviChange < 0 ? 'text-red-400' : 'text-gray-300'
             }`}>
               {ndviChange > 0 ? <TrendingUp className="w-6 h-6" /> : 
@@ -186,7 +186,7 @@ export default function VegetationAnalysisTab({
       {treeCover && (
         <div className="bg-[#1a2332] border border-gray-700 rounded-xl p-4">
           <h4 className="text-sm font-semibold text-white mb-3">Tree Cover Statistics</h4>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <div className="text-xs text-gray-400">Earlier Tree Cover</div>
               <div className="text-2xl font-bold text-white">{treeCover.eTree.toFixed(1)} ha</div>
@@ -214,7 +214,7 @@ export default function VegetationAnalysisTab({
       {ndviComparison.analysis && (
         <div className="bg-[#1a2332] border border-gray-700 rounded-xl p-4">
           <h4 className="text-sm font-semibold text-white mb-3">Vegetation Change Analysis</h4>
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
               <div className="text-xs text-gray-400">Vegetation Loss</div>
               <div className="text-lg font-bold text-red-400">
@@ -246,7 +246,7 @@ export default function VegetationAnalysisTab({
       {/* NDVI Interpretation Legend */}
       <div className="bg-[#1a2332] border border-gray-700 rounded-xl p-4">
         <h4 className="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">NDVI Range Guide</h4>
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
           <div className="p-2 rounded bg-gray-900/60">
             <div className="flex items-center gap-1 mb-1">
               <div className="w-3 h-3 rounded-full bg-blue-500"></div>

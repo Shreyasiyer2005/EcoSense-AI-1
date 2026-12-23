@@ -192,9 +192,9 @@ export default function LandCoverUrbanTab({
   const urbanExpansion = getUrbanExpansionRate();
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-3 md:p-6 space-y-4 md:space-y-6">
       {/* Key Metrics Cards */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
         <div className="bg-[#1a2332] border border-gray-700 rounded-xl p-4">
           <div className="flex items-center gap-2 mb-2">
             <TreeDeciduous className="w-5 h-5 text-green-500" />
@@ -293,7 +293,7 @@ export default function LandCoverUrbanTab({
       {/* Land Cover Classes Legend */}
       <div className="bg-[#1a2332] border border-gray-700 rounded-xl p-4">
         <h4 className="text-sm font-semibold text-white mb-3">Land Cover Classes</h4>
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {Object.entries(earlier.classes || {}).map(([id, info]: [string, any]) => (
             <div key={id} className="flex items-center gap-2">
               <div className="w-4 h-4 rounded flex-shrink-0" style={{ backgroundColor: info.color }}></div>

@@ -636,7 +636,7 @@ export default function SatelliteAnalysisPanelV2({
         </div>
 
         {/* Tab Content */}
-        <div className="flex-1 overflow-y-auto min-h-0 max-md:overflow-visible">
+        <div className="flex-1 overflow-y-auto min-h-0 max-md:overflow-visible max-md:pb-28">
           {activeTab === 'change' && (
             <ChangeDetectionTab
               earlierProduct={analysisState.earlierProduct}

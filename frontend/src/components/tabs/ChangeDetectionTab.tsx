@@ -237,10 +237,10 @@ export default function ChangeDetectionTab({
   const laterDaysDiff = getDateAccuracy(requestedLaterDate, laterProduct.acquisitionDate);
 
   return (
-    <div className="p-6 space-y-4">
+    <div className="p-3 md:p-6 space-y-4">
       {/* Change Statistics Cards */}
       {changeStats && (
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           <div className="bg-[#1a2332] border border-gray-700 rounded-lg p-3">
             <div className="text-xs text-gray-400 mb-1">Earlier NDVI</div>
             <div className="text-xl font-bold text-blue-400">{changeStats.earlierMean.toFixed(3)}</div>
@@ -391,9 +391,9 @@ export default function ChangeDetectionTab({
       )}
 
       {/* View Mode Controls */}
-      <div className="flex items-center justify-between bg-[#0a0e14] p-3 rounded-lg border border-gray-700">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 bg-[#0a0e14] p-3 rounded-lg border border-gray-700">
         <h3 className="text-white font-semibold text-sm">{locationName} - Change Detection</h3>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setViewMode('side-by-side')}
             className={`px-3 py-1 rounded text-xs capitalize ${
@@ -677,7 +677,7 @@ export default function ChangeDetectionTab({
       </div>
 
       {/* Information Panel */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Legend for change overlay */}
         {viewMode === 'change-overlay' && changeStats && (
           <ChangeMapLegend 
