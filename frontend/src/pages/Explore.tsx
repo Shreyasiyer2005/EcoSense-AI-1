@@ -762,7 +762,7 @@ export default function Explore() {
 
       {/* Bottom Environmental Information Panel */}
       <div className="bg-intelligence-panel/95 backdrop-blur-sm border-t border-gray-700 p-2.5 flex-shrink-0">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-3 max-md:max-h-[45vh] max-md:overflow-y-auto">
           {selectedLocation && (
             <div className="text-sm text-gray-400 flex-shrink-0">
               <span className="font-semibold text-white">{selectedLocation.name}</span>
@@ -898,7 +898,7 @@ export default function Explore() {
                   } 
                 });
               }}
-              className="px-4 py-2 bg-geo-accent hover:bg-geo-accent/80 text-white rounded-lg transition-colors flex items-center gap-2 font-semibold whitespace-nowrap flex-shrink-0 text-sm"
+              className="px-4 py-2 bg-geo-accent hover:bg-geo-accent/80 text-white rounded-lg transition-colors flex items-center justify-center gap-2 font-semibold whitespace-nowrap flex-shrink-0 text-sm max-md:w-full"
               title="View detailed environmental analysis"
             >
               <span>View Detailed Analysis</span>
