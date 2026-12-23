@@ -253,16 +253,16 @@ export default function EnvironmentalImpactTab({
     <div className="p-3 md:p-6 space-y-4 md:space-y-6">
       {/* Environmental Stress Score */}
       {stressAssessment && (
-        <div className="bg-[#1a2332] border border-gray-700 rounded-xl p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
+        <div className="bg-[#1a2332] border border-gray-700 rounded-xl p-4 md:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-4">
+            <div className="flex items-center gap-3 min-w-0">
               <AlertTriangle className={`w-8 h-8 ${stressAssessment.color}`} />
               <div>
                 <h3 className="text-lg font-bold text-white">Environmental Stress Assessment</h3>
                 <p className="text-xs text-gray-400">{locationName}</p>
               </div>
             </div>
-            <div className="text-right">
+            <div className="md:text-right">
               <div className={`text-3xl md:text-4xl font-extrabold ${stressAssessment.color}`}>
                 {stressAssessment.level}
               </div>

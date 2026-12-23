@@ -67,7 +67,7 @@ export default function DateRangePicker({
           />
         </div>
 
-        <div className="text-gray-500 text-sm mt-5">→</div>
+        <div className="text-gray-500 text-sm mt-5 max-md:hidden">→</div>
 
         {/* Later Date */}
         <div className="relative">
@@ -86,7 +86,7 @@ export default function DateRangePicker({
 
       {/* Date Range Info */}
       {earlierDate && laterDate && (
-        <div className="text-xs text-gray-500 mt-5">
+        <div className="text-xs text-gray-500 md:mt-5">
           {(() => {
             const earlier = new Date(earlierDate);
             const later = new Date(laterDate);
