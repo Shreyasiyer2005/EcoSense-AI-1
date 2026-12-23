@@ -63,14 +63,26 @@ export default function AnalysisGraphsModal({
   const navigate = useNavigate();
   const [trendPts, setTrendPts] = useState<Pt[]>([]);
   const [weather, setWeather] = useState<any>(environmentalData?.success ? environmentalData : null);
+  const [weatherErr, setWeatherErr] = useState(false);
+  const [weatherTry, setWeatherTry] = useState(0);
   useEffect(() => {
     if (weather) return;
     let alive = true;
-    apiService.getEnvironmentalData({ latitude, longitude, location_name: locationName })
-      .then((r: any) => { if (alive && r?.success) setWeather(r); })
-      .catch(() => {});
+    setWeatherErr(false);
+    const load = async () => {
+      // try twice: the free server may still be waking up on the first attempt
+      for (let i = 0; i < 2; i++) {
+        try {
+          const r: any = await apiService.getEnvironmentalData({ latitude, longitude, location_name: locationName });
+          if (r?.success) { if (alive) setWeather(r); return; }
+        } catch { /* try again */ }
+        if (!alive) return;
+      }
+      if (alive) setWeatherErr(true);
+    };
+    load();
     return () => { alive = false; };
-  }, [weather, latitude, longitude, locationName]);
+  }, [weather, latitude, longitude, locationName, weatherTry]);
 
   const a = ndviComparison?.analysis;
   const pxHa = a?.pixel_area_ha ?? 0.01;
@@ -296,6 +308,11 @@ export default function AnalysisGraphsModal({
                   </BarChart>
                 </ResponsiveContainer>
               </>
+            ) : weatherErr ? (
+              <div className="py-6 text-sm text-gray-300">
+                Weather data could not be loaded (the weather service may be waking up).
+                <button onClick={() => setWeatherTry(t => t + 1)} className="ml-3 px-3 py-1 rounded bg-green-600 hover:bg-green-500 text-white">Retry</button>
+              </div>
             ) : <div className="flex items-center gap-3 text-sm text-gray-300 py-6"><div className="animate-spin rounded-full h-5 w-5 border-b-2 border-green-500"></div>Loading weather...</div>}
           </Card>
         </div>
