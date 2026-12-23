@@ -614,7 +614,7 @@ export default function SatelliteAnalysisPanelV2({
 
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-800 flex-shrink-0 overflow-x-auto">
+        <div className="grid grid-cols-2 md:flex border-b border-gray-800 flex-shrink-0 md:overflow-x-auto">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -622,7 +622,7 @@ export default function SatelliteAnalysisPanelV2({
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center gap-2 px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap flex-shrink-0 ${
+                className={`flex items-center justify-center md:justify-start gap-2 px-2 md:px-4 py-2 text-xs font-medium transition-colors md:whitespace-nowrap flex-shrink-0 ${
                   isActive
                     ? 'text-green-500 border-b-2 border-green-500 bg-green-500/5'
                     : 'text-gray-400 hover:text-gray-300'

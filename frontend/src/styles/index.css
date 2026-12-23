@@ -154,3 +154,20 @@ body { background-image: radial-gradient(900px 500px at 85% -5%, rgba(16,185,129
 .intro-corner { position:absolute; width:22px; height:22px; border:2px solid rgba(110,255,200,.7); }
 .intro-corner.tl { top:-30px; left:-30px; border-right:0; border-bottom:0; } .intro-corner.tr { top:-30px; right:-30px; border-left:0; border-bottom:0; }
 .intro-corner.bl { bottom:-30px; left:-30px; border-right:0; border-top:0; } .intro-corner.br { bottom:-30px; right:-30px; border-left:0; border-top:0; }
+
+/* ---- Phone fit: nothing may be wider than the screen ---- */
+@media (max-width: 767px) {
+  html, body, #root { max-width: 100vw; overflow-x: hidden; }
+  .flex > *, .grid > * { min-width: 0; }
+  input, select, textarea { max-width: 100%; }
+  .grid.grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .p-6 { padding: 0.75rem !important; }
+}
+
+
+/* Phone safety: never let any block push the page wider than the screen */
+@media (max-width: 767px) {
+  html, body, #root { max-width: 100vw; overflow-x: hidden; }
+  img, canvas, svg, video { max-width: 100%; }
+  .recharts-wrapper { max-width: 100%; }
+}

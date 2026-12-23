@@ -543,7 +543,7 @@ export default function Explore() {
           {!locationsVisible && (
             <button
               onClick={() => setLocationsVisible(true)}
-              className="absolute left-4 top-4 p-3 bg-intelligence-panel/95 hover:bg-gray-700 rounded-lg shadow-lg z-10 transition-colors"
+              className="absolute left-4 top-4 max-md:top-24 p-3 bg-intelligence-panel/95 hover:bg-gray-700 rounded-lg shadow-lg z-10 transition-colors"
               title="Show Locations Panel"
             >
               <MapPin className="w-5 h-5 text-white" />
@@ -554,7 +554,7 @@ export default function Explore() {
           {!layersVisible && (
             <button
               onClick={() => setLayersVisible(true)}
-              className="absolute right-4 top-4 p-3 bg-intelligence-panel/95 hover:bg-gray-700 rounded-lg shadow-lg z-10 transition-colors"
+              className="absolute right-4 top-4 max-md:top-24 p-3 bg-intelligence-panel/95 hover:bg-gray-700 rounded-lg shadow-lg z-10 transition-colors"
               title="Show Layers Panel"
             >
               <Layers className="w-5 h-5 text-white" />

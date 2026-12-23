@@ -131,7 +131,7 @@ export default function Home() {
             <div className="relative">
               <div className="absolute -inset-6 bg-gradient-to-br from-green-500/25 via-emerald-500/10 to-cyan-500/20 rounded-[2.5rem] blur-3xl drift"></div>
               <Tilt3D max={5} className="glass-3d rounded-3xl p-2">
-                <div className="w-full h-[500px] rounded-2xl overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.12),rgba(2,6,12,0.0)_65%)]">
+                <div className="w-full h-[340px] md:h-[500px] rounded-2xl overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(16,185,129,0.12),rgba(2,6,12,0.0)_65%)]">
                   <HomeGlobe />
                 </div>
                 <div className="scan-beam" />

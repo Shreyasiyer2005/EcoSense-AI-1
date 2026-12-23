@@ -31,7 +31,7 @@ export function ThreeGlobe() {
       const w0 = Math.max(container.clientWidth, 10), h0 = Math.max(container.clientHeight, 10);
       const scene = new THREE.Scene();                       // no scene.background -> transparent
       const camera = new THREE.PerspectiveCamera(42, w0 / h0, 0.1, 100);
-      camera.position.set(0, 0, 3.1);
+      camera.position.set(0, 0, w0 / h0 < 1 ? Math.min(5.6, 3.1 / (w0 / h0) * 0.92) : 3.1);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setClearColor(0x000000, 0);
@@ -139,7 +139,7 @@ export function ThreeGlobe() {
       };
       const onWheel = (e: WheelEvent) => {
         e.preventDefault();
-        camera.position.z = Math.max(1.9, Math.min(5, camera.position.z + e.deltaY * 0.0015));
+        camera.position.z = Math.max(1.9, Math.min(6, camera.position.z + e.deltaY * 0.0015));
       };
       const el = renderer.domElement;
       el.style.cursor = 'grab';
@@ -152,7 +152,7 @@ export function ThreeGlobe() {
       // Resize with the container
       const ro = new ResizeObserver(() => {
         const w = Math.max(container.clientWidth, 10), h = Math.max(container.clientHeight, 10);
-        camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+        camera.aspect = w / h; if (w / h < 1) camera.position.z = Math.min(5.6, 3.1 / (w / h) * 0.92); camera.updateProjectionMatrix(); renderer.setSize(w, h);
       });
       ro.observe(container);
 
