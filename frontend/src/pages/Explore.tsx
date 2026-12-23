@@ -562,6 +562,16 @@ export default function Explore() {
           )}
         </div>
 
+        {/* Phone only: big button to get back to the map when a side panel is open */}
+        {(layersVisible || locationsVisible) && (
+          <button
+            onClick={() => { setLayersVisible(false); setLocationsVisible(false); }}
+            className="md:hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-green-600 text-white font-semibold shadow-xl border border-green-300/40"
+          >
+            Show map
+          </button>
+        )}
+
         {/* Right Panel - Map Layers */}
         <div 
           className={`w-80 max-md:absolute max-md:right-0 max-md:top-0 max-md:bottom-0 max-md:z-30 max-md:w-[85vw] bg-intelligence-panel/95 backdrop-blur-sm border-l border-gray-700 transition-all duration-300 flex-shrink-0 ${
