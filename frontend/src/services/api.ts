@@ -248,10 +248,43 @@ class ApiService {
     longitude: number;
     location_name?: string;
   }) {
-    const response = await this.mlClient.post('/weather/environmental', params, {
-      timeout: 35000  // Increased to 35s to accommodate 15s timeout + 1 retry (max 30s backend)
-    });
-    return response.data;
+    // 1) ask our server; 2) if that fails (sleeping / shared-IP limit), ask Open-Meteo directly from the browser
+    try {
+      const response = await this.mlClient.post('/weather/environmental', params, { timeout: 20000 });
+      if (response.data?.success) return response.data;
+    } catch { /* fall through to direct request */ }
+    return this.directWeather(params);
+  }
+
+  /** Same real Open-Meteo data, fetched straight from the browser (free, no key, CORS allowed). */
+  private async directWeather(params: { latitude: number; longitude: number; location_name?: string }) {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + params.latitude + '&longitude=' + params.longitude +
+      '&current=temperature_2m,precipitation,soil_moisture_0_to_1cm&hourly=precipitation&past_days=30&forecast_days=1&timezone=auto';
+    const r = await axios.get(url, { timeout: 20000 });
+    const d = r.data || {};
+    const cur = d.current || {};
+    const clean: number[] = ((d.hourly && d.hourly.precipitation) || []).map((x: number | null) => (x == null ? 0 : x));
+    if (cur.temperature_2m == null && clean.length === 0) {
+      return { success: false, message: 'Weather data unavailable' };
+    }
+    return {
+      success: true,
+      location: { name: params.location_name || '', latitude: params.latitude, longitude: params.longitude },
+      data: {
+        temperature: cur.temperature_2m ?? null,
+        temperature_unit: '°C',
+        rainfall_7day: clean.slice(-(7 * 24)).reduce((a, b) => a + b, 0),
+        rainfall_30day: clean.reduce((a, b) => a + b, 0),
+        rainfall_unit: 'mm',
+        rainfall_period: '7-day accumulation',
+        soil_moisture: cur.soil_moisture_0_to_1cm ?? null,
+        soil_moisture_unit: 'm³/m³',
+        soil_moisture_depth: '0-1 cm'
+      },
+      timestamp: cur.time || new Date().toISOString(),
+      data_source: 'Open-Meteo API (direct)',
+      message: 'Environmental data retrieved'
+    };
   }
 }
 
